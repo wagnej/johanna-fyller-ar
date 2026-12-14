@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#08070d">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Välkommen på kalas!</title>
 <style>
   :root {
-    --bg: #0b0b0c;
+    --bg: #08070d;
     --ink: #f3efe7;
     --muted: #a39d93;
-    --gold: #c9a96e;
-    --line: rgba(201,169,110,.35);
+    --gold: #ff4fd8;
+    --cyan: #3ef0ff;
+    --violet: #8b5cff;
+    --line: rgba(255,79,216,.28);
     --serif: "Didot", "Bodoni 72", "Bodoni MT", "Playfair Display", Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
   }
@@ -26,18 +28,21 @@
     padding: calc(env(safe-area-inset-top) + 3rem) 1.5rem 0; overflow: hidden; }
   .title { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-top: 2rem; }
   .eyebrow { display: flex; align-items: center; gap: .9rem; font-size: .72rem; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); margin: 0; }
-  .eyebrow::before, .eyebrow::after { content: ""; width: 2.2rem; height: 1px; background: var(--gold); opacity: .7; }
+  .eyebrow { text-shadow: 0 0 10px rgba(62,240,255,.7); color: var(--cyan) !important; }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 2.2rem; height: 1px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
   h1 { font-family: var(--serif); font-weight: 400; margin: 1.4rem 0 .4rem; line-height: .95; }
-  h1 .name { display: block; font-size: clamp(3.6rem, 19vw, 7.5rem); letter-spacing: -.01em; }
-  h1 .rest { display: block; font-size: clamp(1.6rem, 8vw, 3rem); font-style: italic; color: var(--gold); margin-top: .35rem; }
+  h1 .name { display: block; font-size: clamp(3.6rem, 19vw, 7.5rem); letter-spacing: -.01em; text-shadow: 0 0 30px rgba(139,92,255,.45); }
+  h1 .rest { display: block; font-size: clamp(1.6rem, 8vw, 3rem); font-style: italic; color: #ffd6f6; margin-top: .35rem;
+    text-shadow: 0 0 4px #fff, 0 0 12px var(--gold), 0 0 28px var(--gold), 0 0 50px rgba(255,79,216,.6); animation: flicker 6s infinite; }
+  @keyframes flicker { 0%,92%,96%,100% { opacity: 1; } 93%,95% { opacity: .55; } }
   .when { margin: 1.4rem 0 0; font-size: .8rem; letter-spacing: .28em; text-transform: uppercase; color: var(--ink); }
-  .when span { color: var(--gold); padding: 0 .5em; }
+  .when span { color: var(--cyan); padding: 0 .5em; text-shadow: 0 0 8px var(--cyan); }
 
   /* ===== Dansgolvet ===== */
   .floor { width: 100vw; padding: 1rem 0 1.5rem; position: relative;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
             mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .floor::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1.4rem; height: 1px; background: var(--line); }
+  .floor::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1.4rem; height: 2px; background: linear-gradient(90deg, var(--gold), var(--violet), var(--cyan)); box-shadow: 0 0 14px var(--gold), 0 0 24px rgba(62,240,255,.5); }
   .track { display: flex; width: max-content; animation: slide 40s linear infinite; }
   @keyframes slide { to { transform: translateX(-50%); } }
   .scroll-hint { font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: 0 0 calc(env(safe-area-inset-bottom) + 1.5rem); }
@@ -46,10 +51,10 @@
   .dancer .body { position: absolute; inset: 0; transform-origin: 50% 70%;
     animation: var(--bodyMove) var(--dur) ease-in-out var(--delay) infinite alternate; }
   .dancer .head { position: absolute; left: 20px; top: 2px; width: 60px; height: 60px; border-radius: 50%;
-    background: var(--face) center/cover no-repeat, #333; border: 1.5px solid var(--gold); z-index: 3;
+    background: var(--face) center/cover no-repeat, #333; border: 2px solid var(--glow); box-shadow: 0 0 12px var(--glow); z-index: 3;
     filter: grayscale(1) contrast(1.08);
     animation: headbob var(--dur) ease-in-out var(--delay) infinite alternate; }
-  .dancer .torso { position: absolute; left: 30px; top: 58px; width: 40px; height: 60px; background: var(--fill); border-radius: 16px 16px 8px 8px; z-index: 2; }
+  .dancer .torso { position: absolute; left: 30px; top: 58px; width: 40px; height: 60px; background: var(--fill); border-radius: 16px 16px 8px 8px; z-index: 2; box-shadow: 0 0 18px var(--glow); }
   .dancer .arm, .dancer .leg, .dancer .fore { position: absolute; transform-origin: 50% 5px; }
   .dancer .arm { top: 63px; width: 10px; height: 36px; background: var(--fill); border-radius: 5px; z-index: 1; }
   .dancer .arm.l { left: 23px; } .dancer .arm.r { left: 67px; }
@@ -90,13 +95,14 @@
 
   /* ===== Innehåll ===== */
   main { max-width: 560px; margin: 0 auto; padding: 1rem 1.5rem calc(env(safe-area-inset-bottom) + 3rem); }
-  section { padding: 2.6rem 0; border-top: 1px solid var(--line); }
-  h2 { margin: 0 0 1.3rem; font-size: .72rem; font-weight: 600; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); }
+  section { padding: 2.6rem 0; position: relative; }
+  section::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent); opacity: .7; }
+  h2 { margin: 0 0 1.3rem; font-size: .72rem; font-weight: 600; letter-spacing: .35em; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 10px rgba(255,79,216,.7); }
   section p { margin: 0 0 1rem; color: var(--muted); }
 
   .countdown { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
-  .countdown div + div { border-left: 1px solid var(--line); }
-  .countdown b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 11vw, 3.2rem); line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+  .countdown div + div { border-left: 1px solid rgba(62,240,255,.25); }
+  .countdown b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 11vw, 3.2rem); line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; text-shadow: 0 0 16px rgba(62,240,255,.55); }
   .countdown span { font-size: .62rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); }
 
   .facts { margin: 0; }
@@ -109,9 +115,9 @@
   input[type=text] { font: inherit; font-size: 18px; letter-spacing: normal; text-transform: none; padding: .6rem 0; border: 0; border-bottom: 1px solid var(--line);
     border-radius: 0; background: transparent; color: var(--ink); -webkit-appearance: none; appearance: none; }
   input#code { text-transform: uppercase; letter-spacing: .2em; }
-  input[type=text]:focus { outline: none; border-bottom-color: var(--gold); }
+  input[type=text]:focus { outline: none; border-bottom-color: var(--cyan); box-shadow: 0 1px 0 var(--cyan), 0 6px 12px -8px var(--cyan); }
   button { font: inherit; font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; font-weight: 600; margin-top: .6rem;
-    background: var(--gold); color: #0b0b0c; border: 0; border-radius: 0; padding: 1.1rem 1rem; cursor: pointer; -webkit-appearance: none; }
+    background: linear-gradient(90deg, var(--gold), var(--violet)); color: #fff; border: 0; border-radius: 0; padding: 1.1rem 1rem; box-shadow: 0 0 24px rgba(255,79,216,.45); cursor: pointer; -webkit-appearance: none; }
   button:active { filter: brightness(.9); }
   button:disabled { opacity: .6; }
 
@@ -119,10 +125,10 @@
   #personal.show { display: block; animation: fade .6s ease-out; }
   #personal h3 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.15; margin: 0 0 1rem; }
   #personal p { color: var(--ink); }
-  #personal strong { color: var(--gold); font-weight: 600; }
+  #personal strong { color: var(--cyan); font-weight: 600; text-shadow: 0 0 8px rgba(62,240,255,.6); }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-  footer { text-align: center; padding: 2rem 1.5rem calc(env(safe-area-inset-bottom) + 3rem); font-family: var(--serif); font-style: italic; font-size: 1.4rem; color: var(--gold); }
+  footer { text-align: center; padding: 2rem 1.5rem calc(env(safe-area-inset-bottom) + 3rem); font-family: var(--serif); font-style: italic; font-size: 1.4rem; color: #ffd6f6; text-shadow: 0 0 12px var(--gold), 0 0 26px var(--gold); }
 </style>
 </head>
 <body>
@@ -272,7 +278,7 @@
   ];
   (function () {
     const track = document.getElementById("track");
-    const fills = ["#c9a96e", "#e8e1d5", "#7d756b", "#8c3b46", "#b8b2a7", "#3f4a5a", "#d8c39a", "#5e5348"];
+    const fills = ["#ff4fd8", "#3ef0ff", "#8b5cff", "#ff6a5c", "#39ff9e", "#ffd23f", "#ff2e88", "#4d8bff"];
     const moves = ["m-disco", "m-hands", "m-twist", "m-wave"];
     const make = (p, i) => {
       const el = document.createElement("div");
@@ -282,6 +288,7 @@
       el.title = p.name;
       el.style.setProperty("--face", `url("${p.img}")`);
       el.style.setProperty("--fill", fills[i % fills.length]);
+      el.style.setProperty("--glow", fills[i % fills.length] + "88");
       el.style.setProperty("--dur", (0.4 + (i % 3) * 0.08).toFixed(2) + "s");
       el.style.setProperty("--delay", (-(i * 0.17) % 1).toFixed(2) + "s");
       return el;
